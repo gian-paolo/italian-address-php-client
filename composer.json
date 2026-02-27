@@ -1,0 +1,17 @@
+{
+    "name": "anncsu/php-client",
+    "description": "PHP Client for ANNCSU API (Symfony/PSR-18 compatible)",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Anncsu\Client": "src/"
+        }
+    },
+    "require": {
+        "php": ">=8.1",
+        "symfony/http-client": "^6.0|^7.0",
+        "symfony/serializer": "^6.0|^7.0",
+        "symfony/property-info": "^6.0|^7.0"
+    }
+}
