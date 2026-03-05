@@ -1,17 +1,46 @@
 {
-    "name": "anncsu/php-client",
-    "description": "PHP Client for ANNCSU API (Symfony/PSR-18 compatible)",
+    "name": "pallari/italian-address-client",
+    "description": "Professional PHP client for certified Italian address lookup via ANNCSU/DataWS API. Compatible with Laravel, Symfony, and Vanilla PHP.",
+    "keywords": ["anncsu", "italy", "address", "normalization", "istat", "geocoding", "laravel", "symfony"],
     "type": "library",
     "license": "MIT",
-    "autoload": {
-        "psr-4": {
-            "Anncsu\Client": "src/"
+    "authors": [
+        {
+            "name": "Gian-Paolo Pallari",
+            "email": "dev@pallari.it"
         }
-    },
+    ],
     "require": {
         "php": ">=8.1",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.0|^2.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0",
+        "guzzlehttp/guzzle": "^7.0",
         "symfony/http-client": "^6.0|^7.0",
         "symfony/serializer": "^6.0|^7.0",
-        "symfony/property-info": "^6.0|^7.0"
+        "phpstan/phpstan": "^1.10"
+    },
+    "autoload": {
+        "psr-4": {
+            "Pallari\\ItalianAddress\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Pallari\\ItalianAddress\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Pallari\\ItalianAddress\\Bridges\\Laravel\\ItalianAddressServiceProvider"
+            ],
+            "aliases": {
+                "ItalianAddress": "Pallari\\ItalianAddress\\Bridges\\Laravel\\Facade"
+            }
+        }
     }
 }

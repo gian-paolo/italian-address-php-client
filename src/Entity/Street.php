@@ -1,18 +1,31 @@
 <?php
 
-namespace Anncsu\Client\Entity;
+namespace Pallari\ItalianAddress\Entity;
 
-class Street
+readonly class Street
 {
     public function __construct(
-        public readonly int $id,
-        public readonly string $istat_code,
-        public readonly string $municipality,
-        public readonly ?int $national_id,
-        public readonly string $street_type,
-        public readonly string $name,
-        public readonly string $full_street_name,
-        public readonly ?string $locality = null
-    ) {
+        public int $id,
+        public string $istat_code,
+        public string $municipality,
+        public ?int $national_id,
+        public string $street_type,
+        public string $name,
+        public string $full_street_name,
+        public ?string $locality = null
+    ) {}
+
+    public static function fromArray(array $data): self
+    {
+        return new self(
+            id: (int) $data['id'],
+            istat_code: $data['istat_code'] ?? '',
+            municipality: $data['municipality'] ?? '',
+            national_id: $data['national_id'] ?? null,
+            street_type: $data['street_type'] ?? '',
+            name: $data['name'] ?? '',
+            full_street_name: $data['full_street_name'] ?? '',
+            locality: $data['locality'] ?? null
+        );
     }
 }
